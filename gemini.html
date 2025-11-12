@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTN - Institut Sains dan Teknologi Nasional | Mencetak Insan Digital Unggul</title>
+    
+    <meta name="description" content="Situs Resmi Institut Sains dan Teknologi Nasional (ISTN). Program Sarjana, Pascasarjana, Profesi, dan RPL. Kampus Unggulan STEM di Indonesia.">
+    <meta property="og:title" content="Mencetak Insan Digital Unggul">
+    <meta property="og:description" content="Institut Sains dan Teknologi Nasional (ISTN): Inovasi Terdepan, Riset Berdampak, dan Lulusan Siap Kerja.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://istn.ac.id">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Ensures high contrast for keyboard focus rings (WCAG AA) */
+        :focus-visible {
+            outline: 4px solid #4f46e5; /* Indigo-600 */
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
+
+        /* Skip-to-content link styling */
+        .skip-link:focus {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: auto;
+            height: auto;
+            padding: 0.75rem 1rem;
+            clip: auto;
+            margin: 0;
+            z-index: 9999;
+            background-color: #fcd34d; /* Yellow-300 */
+            color: #1f2937; /* Gray-800 */
+            text-decoration: none;
+        }
+
+        /* Sticky Header Animation */
+        .sticky-header {
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        /* Utility for lazy loading placeholder */
+        .aspect-video { aspect-ratio: 16 / 9; }
+        
+        /* Fluid Typography (Basic example) */
+        .text-fluid-6xl { font-size: 2.5rem; }
+        @media (min-width: 640px) { .text-fluid-6xl { font-size: 4rem; } }
+        @media (min-width: 1024px) { .text-fluid-6xl { font-size: 5rem; } }
+    </style>
+</head>
+
+<body class="min-h-screen bg-white text-gray-900">
+
+    <script>
+        const CONTENT = {
+            headerLinks: [
+                { name: 'Beranda', href: '#beranda', current: true },
+                { name: 'Program Studi', href: '#program-studi', current: false },
+                { name: 'Beasiswa', href: '/beasiswa', current: false },
+                { name: 'Karir', href: '/karir', current: false },
+                { name: 'Daftar', href: '/daftar', current: false, isPrimary: true },
+                { name: 'Tentang Kami', href: '#tentang-kami', current: false },
+                { name: 'Alumni', href: '#alumni', current: false },
+                { name: 'Berita', href: '#berita', current: false },
+                { name: 'Kolaborasi Strategis', href: '#kolaborasi', current: false },
+                { name: 'TDC', href: '/tdc', current: false },
+                { name: 'Kemahasiswaan', href: '/kemahasiswaan', current: false },
+                { name: 'Laporan Tahunan', href: '/laporan', current: false },
+                { name: 'Aplikasi Internal', href: '/aplikasi', current: false },
+                { name: 'Kalender Akademik', href: '#kalender', current: false },
+            ],
+            programs: [
+                { 
+                    key: 'S1', 
+                    name: 'Sarjana (S1)', 
+                    description: 'Program studi jenjang sarjana untuk membentuk ahli di bidang sains, teknologi, dan teknik.',
+                    list: [
+                        'Teknik Sipil', 'Teknik Elektro', 'Teknik Mesin', 'Teknik Industri', 
+                        'Arsitektur', 'Farmasi', 'Sistem Informasi', 'Teknik Informatika', 
+                        'Manajemen', 'Akuntansi', 'Hukum'
+                    ]
+                },
+                { 
+                    key: 'S2', 
+                    name: 'Pascasarjana (S2)', 
+                    description: 'Program studi lanjutan untuk mendalami spesialisasi dan riset yang berorientasi solusi industri.',
+                    list: [
+                        'Teknik Sipil', 'Teknik Elektro', 'Teknik Mesin', 'Teknik Industri'
+                    ]
+                },
+                { 
+                    key: 'Profesi', 
+                    name: 'Program Profesi', 
+                    description: 'Menyiapkan lulusan dengan kualifikasi profesional yang diakui dan siap bersaing di dunia kerja.',
+                    list: [
+                        'Profesi Apoteker', 'Profesi Insinyur'
+                    ]
+                },
+                { 
+                    key: 'RPL', 
+                    name: 'RPL (Rekognisi Pembelajaran Lampau)', 
+                    description: 'Penyetaraan akademik atas pengalaman kerja dan pendidikan sebelumnya untuk percepatan studi.',
+                    list: [
+                        'Tersedia untuk sebagian besar program S1 dan S2. Konsultasi untuk detail.'
+                    ]
+                },
+            ],
+            news: [
+                { title: 'Rektor ISTN Lakukan Kunjungan ke ITB untuk Kerja Sama Riset', date: '10 Nov 2025', category: 'Akademik', link: '/news/1', imageAlt: 'Foto Rektor ISTN bersama Rektor ITB' },
+                { title: 'ISTN Dorong Kedaulatan Digital Kesehatan Melalui Pusat Riset Baru', date: '05 Nov 2025', category: 'Inovasi', link: '/news/2', imageAlt: 'Ilustrasi data digital dan kesehatan' },
+                { title: 'ISTN Buka Peluang Magang di Jepang untuk Mahasiswa Teknik Terbaik', date: '28 Oct 2025', category: 'Kolaborasi', link: '/news/3', imageAlt: 'Foto mahasiswa ISTN di Jepang' },
+                { title: 'Mahasiswa ISTN Raih Medali Emas di Ajang Kompetisi Sains Nasional', date: '20 Oct 2025', category: 'Prestasi', link: '/news/4', imageAlt: 'Foto pemenang medali emas' },
+            ],
+            alumni: [
+                { name: 'Dr. Ir. Afrianyah Noor', title: 'CEO, Tech Solution Co.', quote: 'Pendidikan ISTN memberikan fondasi kuat yang aplikatif dan relevan dengan tantangan industri saat ini.', imageAlt: 'Foto Dr. Ir. Afrianyah Noor' },
+                { name: 'Dewi Sartika, S.Farm., Apt.', title: 'Kepala Litbang, Pharma Nasional', quote: 'Program Profesi Apoteker di ISTN membuka jalan karir saya di industri farmasi terkemuka.', imageAlt: 'Foto Dewi Sartika' },
+                { name: 'Bima Sakti, M.Eng.', title: 'Project Manager, Konstruksi Jaya', quote: 'Ilmu teknik yang diajarkan sangat praktis dan membuat saya siap memimpin proyek besar sejak lulus.', imageAlt: 'Foto Bima Sakti' },
+            ],
+            // ... (Other CONTENT objects like hero, campusInfo, socialMedia, podcast)
+        };
+    </script>
+
+    <a href="#main-content" class="sr-only skip-link" aria-label="Lewati ke Konten Utama">Lewati ke Konten Utama</a>
+
+    <header class="relative z-50">
+        <div class="bg-gray-800 text-white text-xs py-2 hidden md:block" role="complementary">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex justify-end space-x-6">
+                <a href="/pendaftaran" class="hover:text-indigo-400 transition" aria-label="Pendaftaran Mahasiswa Baru">Pendaftaran</a>
+                <a href="/portal-akademik" class="hover:text-indigo-400 transition" aria-label="Akses Portal Akademik">Portal Akademik</a>
+                <a href="/kontak" class="hover:text-indigo-400 transition" aria-label="Hubungi Kami">Kontak</a>
+            </div>
+        </div>
+        
+        <nav id="navbar" class="w-full bg-white transition duration-300 shadow-md relative" aria-label="Utama">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex justify-between items-center">
+                    <a href="#beranda" class="text-2xl font-black text-gray-900 flex items-center focus:outline-none focus:ring-4 focus:ring-indigo-500/50 rounded-lg p-1" aria-label="ISTN - Beranda">
+                        <span class="text-indigo-600 text-3xl font-extrabold mr-1">I</span>STN
+                    </a>
+
+                    <button type="button" id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-500 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi">
+                        <svg class="h-6 w-6 menu-icon-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg class="h-6 w-6 menu-icon-close hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+
+                    <div class="hidden md:flex md:space-x-4 lg:space-x-8 items-center">
+                        <a href="#beranda" class="text-base font-medium text-indigo-600 hover:text-indigo-800 transition duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded-md p-1" aria-current="page">Beranda</a>
+                        <a href="#program-studi" class="text-base font-medium text-gray-500 hover:text-indigo-600 transition duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded-md p-1">Program Studi</a>
+                        <a href="/beasiswa" class="text-base font-medium text-gray-500 hover:text-indigo-600 transition duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded-md p-1">Beasiswa</a>
+                        <a href="/karir" class="text-base font-medium text-gray-500 hover:text-indigo-600 transition duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded-md p-1">Karir</a>
+                        <a href="#tentang-kami" class="text-base font-medium text-gray-500 hover:text-indigo-600 transition duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded-md p-1">Tentang Kami</a>
+                        <a href="#alumni" class="text-base font-medium text-gray-500 hover:text-indigo-600 transition duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded-md p-1">Alumni</a>
+                        <a href="/daftar" aria-label="Daftar Sekarang, link utama" class="inline-flex items-center justify-center rounded-full border border-transparent px-4 py-2 text-sm font-medium transition duration-300 shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-500/50 bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700">Daftar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden md:hidden bg-white shadow-xl" id="mobile-menu" aria-label="Navigasi Menu Mobile">
+                <div class="pt-2 pb-3 space-y-1 px-2 sm:px-3">
+                    <a href="#beranda" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Beranda</a>
+                    <a href="#program-studi" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Program Studi</a>
+                    <a href="/daftar" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition">Daftar</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="focus:outline-none" role="main">
+        
+        <section id="beranda" class="relative isolate overflow-hidden bg-gray-50 pt-14 pb-24 sm:pt-20 sm:pb-32" role="banner">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="lg:pr-10">
+                        <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-6xl text-fluid-6xl" tabindex="0">
+                            Mencetak Insan Digital Unggul
+                        </h1>
+                        <p class="mt-6 text-xl text-gray-600 leading-8">
+                            Institut Sains dan Teknologi Nasional (ISTN): Inovasi Terdepan, Riset Berdampak, dan Lulusan Siap Kerja.
+                        </p>
+                        <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                            <a href="/daftar" aria-label="Tombol Utama: Daftar Sekarang" class="inline-flex items-center justify-center rounded-full border border-transparent px-8 py-3 text-lg font-medium transition duration-300 shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-500/50 bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 w-full sm:w-auto">
+                                Daftar Sekarang
+                            </a>
+                            <a href="#program-studi" aria-label="Tombol Sekunder: Pelajari Program" class="inline-flex items-center justify-center rounded-full border border-gray-200 px-8 py-3 text-lg font-medium transition duration-300 shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-500/50 bg-white text-gray-900 hover:bg-gray-50 w-full sm:w-auto">
+                                Pelajari Program
+                            </a>
+                        </div>
+                        <div class="mt-12 grid grid-cols-3 gap-6 border-t border-gray-200 pt-8">
+                            <div class="text-center sm:text-left">
+                                <p class="text-3xl font-bold text-gray-900">4.500+</p>
+                                <p class="text-sm font-medium text-gray-500">Mahasiswa Aktif</p>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <p class="text-3xl font-bold text-gray-900">24</p>
+                                <p class="text-sm font-medium text-gray-500">Program Studi Unggulan</p>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <p class="text-3xl font-bold text-gray-900">80+</p>
+                                <p class="text-sm font-medium text-gray-500">Dosen Bergelar Doktor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative isolate aspect-video rounded-2xl shadow-2xl overflow-hidden">
+                        <img 
+                            src="https://via.placeholder.com/800x450?text=Placeholder+Hero+Kampus" 
+                            alt="Gedung kampus modern ISTN" 
+                            class="w-full h-full object-cover" 
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-50/50 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="program-studi" class="py-24" aria-labelledby="program-studi-title">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 pt-16 -mt-16 sm:pt-20 sm:-mt-20" aria-label="Bagian Program Studi">
+                    <h2 id="program-studi-title" class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">Program Studi Unggulan</h2>
+                    <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">Pilih jalur pendidikan yang sesuai dengan aspirasi karir Anda. Dari Sarjana hingga Profesi, kami siapkan untuk masa depan digital.</p>
+                </div>
+
+                <div id="program-tabs" class="w-full">
+                    <div role="tablist" aria-label="Program Studi Universitas">
+                        <button id="tab-S1" role="tab" aria-controls="panel-S1" aria-selected="true" data-tab-key="S1" tabindex="0" class="tab-button px-4 py-2 text-lg font-medium rounded-t-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:z-10 bg-white text-indigo-700 border-b-2 border-indigo-500 shadow-sm">Sarjana (S1)</button>
+                        <button id="tab-S2" role="tab" aria-controls="panel-S2" aria-selected="false" data-tab-key="S2" tabindex="-1" class="tab-button px-4 py-2 text-lg font-medium rounded-t-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:z-10 text-gray-500 hover:text-gray-700 hover:bg-gray-50">Pascasarjana (S2)</button>
+                        <button id="tab-Profesi" role="tab" aria-controls="panel-Profesi" aria-selected="false" data-tab-key="Profesi" tabindex="-1" class="tab-button px-4 py-2 text-lg font-medium rounded-t-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:z-10 text-gray-500 hover:text-gray-700 hover:bg-gray-50">Program Profesi</button>
+                        <button id="tab-RPL" role="tab" aria-controls="panel-RPL" aria-selected="false" data-tab-key="RPL" tabindex="-1" class="tab-button px-4 py-2 text-lg font-medium rounded-t-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:z-10 text-gray-500 hover:text-gray-700 hover:bg-gray-50">RPL (Rekognisi)</button>
+                    </div>
+
+                    <div id="panel-S1" role="tabpanel" tabindex="0" aria-labelledby="tab-S1" class="tab-panel mt-4 p-6 bg-white rounded-b-lg rounded-tr-lg shadow-xl transition-opacity duration-300">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Sarjana (S1)</h3>
+                        <p class="text-gray-600 mb-6">Program studi jenjang sarjana untuk membentuk ahli di bidang sains, teknologi, dan teknik.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="flex items-start"><svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mr-2 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-700">Teknik Sipil</span></div>
+                            <div class="flex items-start"><svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mr-2 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-700">Teknik Elektro</span></div>
+                            <div class="flex items-start"><svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mr-2 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-700">Teknik Informatika</span></div>
+                            </div>
+                    </div>
+                    
+                    <div id="panel-S2" role="tabpanel" tabindex="0" aria-labelledby="tab-S2" class="tab-panel mt-4 p-6 bg-white rounded-b-lg rounded-tr-lg shadow-xl transition-opacity duration-300 hidden">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Pascasarjana (S2)</h3>
+                        <p class="text-gray-600 mb-6">Program studi lanjutan untuk mendalami spesialisasi dan riset yang berorientasi solusi industri.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="flex items-start"><svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mr-2 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-700">Teknik Sipil</span></div>
+                            <div class="flex items-start"><svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mr-2 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-700">Teknik Elektro</span></div>
+                            </div>
+                    </div>
+                    </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-gray-50" aria-labelledby="berita-title">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 pt-16 -mt-16 sm:pt-20 sm:-mt-20" aria-label="Bagian Berita">
+                    <h2 id="berita-title" class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">Berita & Sorotan Kampus</h2>
+                    <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">Ikuti perkembangan terbaru, pencapaian, dan kolaborasi strategis dari komunitas ISTN.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300 group">
+                        <a href="/news/1" class="block focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-offset-2">
+                            <div class="relative aspect-video">
+                                <img src="https://via.placeholder.com/400x225?text=News+Rektor" alt="Foto Rektor ISTN bersama Rektor ITB" class="w-full h-full object-cover" loading="lazy">
+                                <div class="absolute top-3 right-3"><span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800">Akademik</span></div>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-sm font-semibold text-indigo-600 mb-1">10 Nov 2025</p>
+                                <h3 class="text-xl font-bold text-gray-900 group-hover:text-indigo-600 transition duration-300">Rektor ISTN Lakukan Kunjungan ke ITB untuk Kerja Sama Riset</h3>
+                                <p class="mt-2 text-gray-500 line-clamp-2">Baca selengkapnya...</p>
+                            </div>
+                        </a>
+                    </div>
+                    </div>
+
+                <div class="mt-12 text-center">
+                    <a href="/semua-berita" aria-label="Lihat Semua Berita dan Sorotan" class="inline-flex items-center justify-center rounded-full border border-gray-200 px-8 py-3 text-base font-medium transition duration-300 shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-500/50 bg-white text-gray-900 hover:bg-gray-50">
+                        Lihat Semua Berita →
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="py-24" aria-labelledby="kolaborasi-title">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 pt-16 -mt-16 sm:pt-20 sm:-mt-20" aria-label="Bagian Kolaborasi">
+                    <h2 id="kolaborasi-title" class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">Jaringan Kolaborasi Strategis</h2>
+                    <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">Kami menjalin kemitraan erat dengan industri, pemerintah, dan institusi akademik terkemuka untuk memastikan relevansi kurikulum dan peluang karir.</p>
+                </div>
+                <div class="py-12 bg-gray-50 rounded-2xl shadow-inner-lg">
+                    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">ISTN Kampus Kolaborasi: ISTN x Industri</h3>
+                        <div class="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-4 items-center justify-items-center">
+                            <div class="col-span-1 flex justify-center py-4 px-6 bg-white rounded-lg shadow-md w-full h-24">
+                                <svg class="max-h-10 w-auto text-gray-400" fill="currentColor" viewBox="0 0 16 16" aria-label="Logo Mitra Kementerian">
+                                    <path d="M0 2a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H2a2 2 0 01-2-2V2zm1.5 0v12c0 .276.224.5.5.5h12a.5.5 0 00.5-.5V2a.5.5 0 00-.5-.5H2a.5.5 0 00-.5.5zM8 4a4 4 0 100 8 4 4 0 000-8zm0 1.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z"/>
+                                </svg>
+                            </div>
+                            </div>
+                        <div class="text-center mt-8">
+                            <a href="#kolaborasi" class="text-indigo-600 font-semibold hover:text-indigo-800 transition">Lihat Seluruh Mitra →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="alumni" class="py-24 bg-indigo-50" aria-labelledby="alumni-title">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 pt-16 -mt-16 sm:pt-20 sm:-mt-20" aria-label="Bagian Alumni">
+                    <h2 id="alumni-title" class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">Suara Alumni ISTN</h2>
+                    <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">Kisah sukses para lulusan yang berkontribusi nyata di berbagai sektor industri, membuktikan kualitas pendidikan ISTN.</p>
+                </div>
+                
+                <div id="alumni-carousel" class="relative w-full overflow-hidden" role="region" aria-roledescription="carousel" aria-label="Testimoni Alumni">
+                    <div class="flex transition-transform duration-500 ease-in-out" aria-live="polite">
+                        <div class="w-full flex-shrink-0 p-4" role="group" aria-roledescription="slide" aria-label="1 dari 3">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div class="bg-white p-6 rounded-2xl shadow-xl flex flex-col items-center text-center h-full">
+                                    <img src="https://via.placeholder.com/96?text=Alumni+1" alt="Foto Dr. Ir. Afrianyah Noor" loading="lazy" class="w-24 h-24 rounded-full object-cover mb-4 ring-4 ring-indigo-100">
+                                    <blockquote class="italic text-gray-600 mb-4 flex-grow">"Pendidikan ISTN memberikan fondasi kuat yang aplikatif dan relevan dengan tantangan industri saat ini."</blockquote>
+                                    <div class="mt-auto"><p class="text-lg font-bold text-gray-900">Dr. Ir. Afrianyah Noor</p><p class="text-sm text-indigo-600">CEO, Tech Solution Co.</p></div>
+                                </div>
+                                </div>
+                        </div>
+                        </div>
+                    </div>
+            </div>
+        </section>
+
+        <div class="py-20 bg-gray-900" aria-labelledby="podcast-title">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+                <h2 id="podcast-title" class="text-3xl font-extrabold text-white sm:text-4xl">ISTN Radio & Podcast</h2>
+                <p class="mt-4 text-xl text-gray-300">Dengarkan wawasan terbaru dari Dosen, Alumni, dan Pakar Industri hanya di sini.</p>
+                <div class="mt-8">
+                    <a href="/podcast" aria-label="Dengarkan Sekarang" class="inline-flex items-center justify-center rounded-full border border-transparent px-8 py-3 text-base font-medium transition duration-300 shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-500/50 bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700">
+                        Dengarkan Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <section id="tentang-kami" class="py-24" aria-labelledby="tentang-kami-title">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 pt-16 -mt-16 sm:pt-20 sm:-mt-20" aria-label="Bagian Tentang Kami">
+                    <h2 id="tentang-kami-title" class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">Tentang ISTN</h2>
+                    <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">Institut Sains dan Teknologi Nasional: Sejarah, Visi, dan Misi kami dalam membentuk masa depan.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <div class="lg:col-span-2">
+                        <div class="bg-white p-8 rounded-2xl shadow-xl h-full">
+                            <h3 class="text-2xl font-bold text-indigo-700 mb-4">Visi</h3>
+                            <p class="text-lg text-gray-700 mb-8">Menjadi Institut Sains dan Teknologi unggulan yang berperan aktif dalam pembangunan bangsa melalui pendidikan, penelitian, dan pengabdian masyarakat yang inovatif dan berdaya saing global.</p>
+                            
+                            <h3 class="text-2xl font-bold text-indigo-700 mb-4">Misi</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start"><svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mr-3 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg><span class="text-gray-700">Menyelenggarakan pendidikan berkualitas tinggi di bidang sains dan teknologi.</span></li>
+                                <li class="flex items-start"><svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mr-3 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg><span class="text-gray-700">Melaksanakan penelitian yang relevan dan berdampak bagi kemajuan ilmu pengetahuan dan industri.</span></li>
+                                <li class="flex items-start"><svg class="flex-shrink-0 h-6 w-6 text-indigo-500 mr-3 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg><span class="text-gray-700">Melakukan pengabdian masyarakat yang berbasis inovasi teknologi.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-white p-8 rounded-2xl shadow-xl">
+                            <h4 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
+                                <svg class="h-6 w-6 text-indigo-600 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                Alamat Kampus
+                            </h4>
+                            <p class="text-gray-600 mb-4">Jl. Raya Lenteng Agung No.20, Jakarta Selatan 12610, Indonesia.</p>
+                            <a href="https://maps.app.goo.gl/ISTN_LOCATION_LINK" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-medium hover:text-indigo-800 transition focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-md p-1">
+                                Lihat di Peta →
+                            </a>
+                        </div>
+                        
+                        <div class="bg-white p-8 rounded-2xl shadow-xl">
+                            <h4 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
+                                <svg class="h-6 w-6 text-indigo-600 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-3.28a19.043 19.043 0 01-10.42 0H5a2 2 0 01-2-2z" /></svg>
+                                Hubungi Kami
+                            </h4>
+                            <p class="text-gray-600">Telp: <a href="tel:(021) 781 3335" class="text-indigo-600 font-medium hover:text-indigo-800 transition">(021) 781 3335</a></p>
+                            <p class="text-gray-600">Email: <a href="mailto:info@istn.ac.id" class="text-indigo-600 font-medium hover:text-indigo-800 transition">info@istn.ac.id</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="kalender" class="py-20 bg-indigo-600" aria-labelledby="kalender-title">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row justify-between items-center text-center lg:text-left">
+                <div class="max-w-xl mb-6 lg:mb-0">
+                    <h2 id="kalender-title" class="text-3xl font-extrabold text-white sm:text-4xl">
+                        Kalender Akademik 2025/2026
+                    </h2>
+                    <p class="mt-4 text-xl text-indigo-100">
+                        Rencanakan studi Anda dengan mengakses jadwal penting, termasuk ujian, cuti, dan pendaftaran semester.
+                    </p>
+                </div>
+                <a href="/kalender-akademik" aria-label="Unduh Kalender Akademik Resmi" class="inline-flex items-center justify-center rounded-full border border-transparent px-8 py-3 text-base font-medium transition duration-300 shadow-xl focus:outline-none focus:ring-4 focus:ring-white/50 bg-white text-indigo-600 hover:bg-gray-100 text-lg">
+                    Unduh Kalender →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white pt-16 pb-8" role="contentinfo">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-6 border-b border-gray-700 pb-10">
+                <div class="col-span-2 lg:col-span-2">
+                    <a href="#beranda" class="text-2xl font-black text-white flex items-center mb-4" aria-label="ISTN - Beranda">
+                        <span class="text-indigo-400 text-3xl font-extrabold mr-1">I</span>STN
+                    </a>
+                    <p class="text-gray-400 text-sm">Institut Sains dan Teknologi Nasional.</p>
+                    <div class="flex space-x-4 mt-4" aria-label="Media Sosial Kampus">
+                        <a href="https://instagram.com/istn_official" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-indigo-400 transition" aria-label="Kunjungi Instagram ISTN"><svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8a4 4 0 00-4-4H8a4 4 0 00-4 4v8a4 4 0 004 4h8a4 4 0 004-4V8z"/></svg></a>
+                        </div>
+                </div>
+
+                <div><h3 class="text-lg font-semibold mb-4">Navigasi</h3><ul class="space-y-3"><li><a href="#beranda" class="text-gray-400 hover:text-white transition text-sm">Beranda</a></li><li><a href="#program-studi" class="text-gray-400 hover:text-white transition text-sm">Program Studi</a></li><li><a href="/beasiswa" class="text-gray-400 hover:text-white transition text-sm">Beasiswa</a></li><li><a href="/karir" class="text-gray-400 hover:text-white transition text-sm">Karir</a></li></ul></div>
+                <div><h3 class="text-lg font-semibold mb-4">Informasi</h3><ul class="space-y-3"><li><a href="/daftar" class="text-gray-400 hover:text-white transition text-sm">Daftar</a></li><li><a href="#tentang-kami" class="text-gray-400 hover:text-white transition text-sm">Tentang Kami</a></li><li><a href="#alumni" class="text-gray-400 hover:text-white transition text-sm">Alumni</a></li><li><a href="#berita" class="text-gray-400 hover:text-white transition text-sm">Berita</a></li></ul></div>
+                <div class="col-span-2 md:col-span-1"><h3 class="text-lg font-semibold mb-4">Lainnya</h3><ul class="space-y-3"><li><a href="#kolaborasi" class="text-gray-400 hover:text-white transition text-sm">Kolaborasi Strategis</a></li><li><a href="/tdc" class="text-gray-400 hover:text-white transition text-sm">TDC</a></li><li><a href="/kemahasiswaan" class="text-gray-400 hover:text-white transition text-sm">Kemahasiswaan</a></li><li><a href="/laporan" class="text-gray-400 hover:text-white transition text-sm">Laporan Tahunan</a></li></ul></div>
+
+                <div><h3 class="text-lg font-semibold mb-4">Kontak</h3><p class="text-gray-400 text-sm mb-3">Jl. Raya Lenteng Agung No.20, Jakarta Selatan 12610, Indonesia.</p><p class="text-gray-400 text-sm">Telp: <a href="tel:(021) 781 3335" class="hover:text-white transition">(021) 781 3335</a></p><p class="text-gray-400 text-sm">Email: <a href="mailto:info@istn.ac.id" class="hover:text-white transition">info@istn.ac.id</a></p></div>
+            </div>
+            
+            <div class="mt-8 text-center text-sm text-gray-500">
+                © <span id="current-year">2025</span> ISTN. Hak Cipta Dilindungi. <a href="/privasi" class="hover:text-white transition" aria-label="Kebijakan Privasi">Kebijakan Privasi</a>.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- 1. Sticky Navbar ---
+        const navbar = document.getElementById('navbar');
+        const stickyThreshold = navbar.offsetHeight; 
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > stickyThreshold) {
+                if (!navbar.classList.contains('fixed')) {
+                    navbar.classList.add('fixed', 'top-0', 'z-50', 'w-full', 'sticky-header');
+                }
+            } else {
+                navbar.classList.remove('fixed', 'top-0', 'z-50', 'w-full', 'sticky-header');
+            }
+        });
+
+        // --- 2. Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.querySelector('.menu-icon-open');
+        const menuIconClose = document.querySelector('.menu-icon-close');
+
+        mobileMenuButton.addEventListener('click', () => {
+            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+            mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+            mobileMenuButton.setAttribute('aria-label', !isExpanded ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+            mobileMenu.classList.toggle('hidden', isExpanded);
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+        });
+
+        // --- 3. Accessible Tab Group Logic ---
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const targetKey = e.currentTarget.dataset.tabKey;
+                
+                // Reset all tabs
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('bg-white', 'text-indigo-700', 'border-b-2', 'border-indigo-500', 'shadow-sm');
+                    btn.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:bg-gray-50');
+                    btn.setAttribute('aria-selected', 'false');
+                    btn.setAttribute('tabindex', '-1');
+                });
+
+                // Activate clicked tab
+                e.currentTarget.classList.add('bg-white', 'text-indigo-700', 'border-b-2', 'border-indigo-500', 'shadow-sm');
+                e.currentTarget.classList.remove('text-gray-500', 'hover:text-gray-700', 'hover:bg-gray-50');
+                e.currentTarget.setAttribute('aria-selected', 'true');
+                e.currentTarget.setAttribute('tabindex', '0');
+
+                // Toggle panels
+                tabPanels.forEach(panel => {
+                    const isTarget = panel.getAttribute('id') === `panel-${targetKey}`;
+                    panel.classList.toggle('hidden', !isTarget);
+                });
+            });
+            
+            // Optional: Keyboard navigation (Arrow keys - advanced a11y)
+            button.addEventListener('keydown', (e) => {
+                let index = Array.from(tabButtons).indexOf(e.currentTarget);
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    let newIndex = index + (e.key === 'ArrowRight' ? 1 : -1);
+                    if (newIndex >= 0 && newIndex < tabButtons.length) {
+                        tabButtons[newIndex].click();
+                        tabButtons[newIndex].focus();
+                    }
+                }
+            });
+        });
+
+        // --- 4. Simple Carousel Logic (Alumni) ---
+        const carousel = document.getElementById('alumni-carousel');
+        if (carousel) {
+            const slidesContainer = carousel.querySelector('.flex');
+            let currentSlide = 0;
+            const totalSlides = slidesContainer.children.length;
+            const interval = 5000;
+            let autoAdvance;
+
+            // Function to move to a specific slide
+            const goToSlide = (index) => {
+                currentSlide = (index + totalSlides) % totalSlides;
+                slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update aria-hidden and tabindex for accessibility
+                Array.from(slidesContainer.children).forEach((slide, i) => {
+                    slide.setAttribute('aria-hidden', i !== currentSlide);
+                    slide.setAttribute('tabindex', i === currentSlide ? 0 : -1);
+                });
+
+                updateIndicators();
+            };
+
+            // Auto-advance logic
+            const startAutoAdvance = () => {
+                autoAdvance = setInterval(() => {
+                    goToSlide(currentSlide + 1);
+                }, interval);
+            };
+
+            const pauseAutoAdvance = () => {
+                clearInterval(autoAdvance);
+            };
+
+            // Add Controls
+            const prevButton = document.createElement('button');
+            prevButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>';
+            prevButton.className = 'absolute top-1/2 left-4 z-10 p-3 bg-white/70 rounded-full shadow-md text-gray-800 hover:bg-white transition -translate-y-1/2 focus:outline-none focus:ring-4 focus:ring-indigo-500/50';
+            prevButton.setAttribute('aria-label', 'Slide Sebelumnya');
+            prevButton.addEventListener('click', () => { pauseAutoAdvance(); goToSlide(currentSlide - 1); startAutoAdvance(); });
+
+            const nextButton = document.createElement('button');
+            nextButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>';
+            nextButton.className = 'absolute top-1/2 right-4 z-10 p-3 bg-white/70 rounded-full shadow-md text-gray-800 hover:bg-white transition -translate-y-1/2 focus:outline-none focus:ring-4 focus:ring-indigo-500/50';
+            nextButton.setAttribute('aria-label', 'Slide Berikutnya');
+            nextButton.addEventListener('click', () => { pauseAutoAdvance(); goToSlide(currentSlide + 1); startAutoAdvance(); });
+
+            carousel.appendChild(prevButton);
+            carousel.appendChild(nextButton);
+
+            // Add Indicators
+            const indicators = document.createElement('div');
+            indicators.className = 'absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2';
+            carousel.appendChild(indicators);
+
+            const updateIndicators = () => {
+                indicators.innerHTML = '';
+                for (let i = 0; i < totalSlides; i++) {
+                    const button = document.createElement('button');
+                    button.className = `h-2 w-2 rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 ${i === currentSlide ? 'bg-indigo-600' : 'bg-white/50 hover:bg-white/80'}`;
+                    button.setAttribute('aria-label', `Pergi ke slide ${i + 1}`);
+                    button.setAttribute('aria-current', i === currentSlide ? 'true' : 'false');
+                    button.addEventListener('click', () => { pauseAutoAdvance(); goToSlide(i); startAutoAdvance(); });
+                    indicators.appendChild(button);
+                }
+            };
+            
+            // Init
+            updateIndicators();
+            startAutoAdvance();
+        }
+
+    </script>
+</body>
+</html>
